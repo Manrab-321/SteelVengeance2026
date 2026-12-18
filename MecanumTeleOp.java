@@ -3,6 +3,8 @@ package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -26,6 +28,8 @@ public class MecanumTeleOp extends LinearOpMode {
   private DcMotor intake;
   private DcMotor intake2;
   private Servo servo;
+  private Servo bulldozer1;
+  private Servo bulldozer2
   
   @Override
   public void runOpMode(){
@@ -41,7 +45,9 @@ public class MecanumTeleOp extends LinearOpMode {
    intake = hardwareMap.get(DcMotor.class, "intake");
    intake2 = hardwareMap.get(DcMotor.class,"intake2");
    servo = hardwareMap.get(Servo.class, "servo");
-   
+   bulldozer1 = hardwareMap.get(Servo.class, "bulldozer1");
+   bulldozer2 = hardwareMap.get(Servo.class, "bulldozer2");
+    
    flywheel = hardwareMap.get(DcMotorEx.class, "flywheel");
    flywheel.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
    flywheel2 = hardwareMap.get(DcMotorEx.class, "flywheel2");
@@ -95,7 +101,8 @@ public class MecanumTeleOp extends LinearOpMode {
     else if (servoPosition < (0)){
      servoPosition = 0;
     }
-    
+
+     
     servo.setPosition (servoPosition);
     
     if (gamepad1.a){
